@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>rops! — cocktail bar & restaurant · Maslak, İstanbul</title>
+<meta name="description" content="rops! cocktail bar & restaurant — Maslak'ın kalbinde kömür ateşi, odun fırınında Napoli pizzalar, craft kokteyller ve craft bira. Rezervasyon için tıklayın." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@10..48,400;10..48,600;10..48,700;10..48,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0a0b;
+  --ink-2:#131012;
+  --panel:#1a1518;
+  --panel-2:#211a1d;
+  --cream:#f4ece2;
+  --muted:#a99c93;
+  --red:#ec1c2b;
+  --red-soft:#ff4654;
+  --gold:#e7b44c;
+  --line:rgba(244,236,226,.10);
+  --maxw:1180px;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:"Hanken Grotesk",system-ui,sans-serif;
+  font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* film grain */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px}
+.serif{font-family:"Bricolage Grotesque",serif}
+.mono{font-family:"Space Mono",monospace}
+.excl{color:var(--red);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-style:italic}
+.red{color:var(--red)}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 26px;transition:.4s;
+}
+.nav.scrolled{background:rgba(11,10,11,.82);backdrop-filter:blur(14px);padding:12px 26px;border-bottom:1px solid var(--line)}
+.brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.55rem;letter-spacing:-.03em;display:flex;align-items:flex-end;gap:1px}
+.brand i{color:var(--red);font-style:italic;transform:translateY(1px)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:.93rem;font-weight:500;color:var(--cream);opacity:.78;transition:.25s;position:relative}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:30px;overflow:hidden;font-size:.8rem}
+.lang button{background:none;border:none;color:var(--muted);padding:6px 12px;cursor:pointer;font-family:inherit;font-weight:600;transition:.25s}
+.lang button.active{background:var(--red);color:#fff}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
+  font-family:inherit;font-weight:600;font-size:.95rem;border-radius:40px;padding:13px 24px;transition:.3s;
+}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-soft);transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(236,28,43,.6)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px)}
+.nav .btn{padding:11px 20px;font-size:.9rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:24px;height:2px;background:var(--cream);transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 0 60px}
+.hero-bg{position:absolute;inset:0;z-index:0;background:
+  radial-gradient(900px 600px at 50% 18%, rgba(236,28,43,.22), transparent 60%),
+  radial-gradient(700px 500px at 80% 90%, rgba(231,180,76,.10), transparent 60%),
+  linear-gradient(180deg,#0b0a0b 0%,#150f12 60%,#0b0a0b 100%);}
+.frames{position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;padding:30px;opacity:.5;mask-image:radial-gradient(circle at 50% 40%, transparent 16%, #000 70%)}
+.frame{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(160deg,rgba(231,180,76,.16),rgba(236,28,43,.06));border:1px solid rgba(244,236,226,.06);box-shadow:inset 0 0 14px rgba(231,180,76,.12)}
+.hero-inner{position:relative;z-index:2;max-width:880px;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;font-weight:600}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.wordmark{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(5rem,20vw,13rem);line-height:.82;letter-spacing:-.04em;text-shadow:0 0 80px rgba(236,28,43,.4)}
+.wordmark i{color:var(--red);font-style:italic;display:inline-block;transform:translateY(.04em)}
+.tagline{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--cream);letter-spacing:.04em;margin-top:18px;font-weight:500}
+.tagline .sub{color:var(--muted);font-size:.95rem;display:block;margin-top:6px;letter-spacing:.2em;text-transform:uppercase}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 34px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:.85rem;color:var(--cream);background:rgba(255,255,255,.02)}
+.pill .mono{color:var(--gold)}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scrolldown{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrolldown .bar{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:42px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content}
+.marquee-track span{font-family:"Bricolage Grotesque";font-weight:700;font-size:1.35rem;letter-spacing:.02em;color:var(--cream);display:inline-flex;align-items:center;gap:42px}
+.marquee-track span::after{content:"!";color:var(--red);font-style:italic}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.pad{padding:110px 0}
+.sec-label{font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:"";width:30px;height:1px;background:var(--red)}
+.sec-title{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.02;letter-spacing:-.03em}
+.reveal{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.about p{color:var(--muted);margin-top:24px;font-size:1.05rem;max-width:46ch}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:38px}
+.stat{background:var(--ink);padding:26px}
+.stat b{font-family:"Bricolage Grotesque";font-size:2.1rem;display:block;color:var(--cream)}
+.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+.about-art{aspect-ratio:4/5;border-radius:var(--r);position:relative;overflow:hidden;border:1px solid var(--line);background:
+  radial-gradient(120% 120% at 20% 0%, rgba(236,28,43,.30), transparent 55%),
+  radial-gradient(120% 120% at 100% 100%, rgba(231,180,76,.22), transparent 55%),
+  linear-gradient(160deg,#241a1d,#120d10);}
+.about-art .glow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:8rem;color:rgba(244,236,226,.07)}
+.about-art .glow i{color:rgba(236,28,43,.5);font-style:italic}
+.about-art .tag{position:absolute;left:22px;bottom:20px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* highlights */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(236,28,43,.4);background:var(--panel-2)}
+.card .ico{width:46px;height:46px;color:var(--gold);margin-bottom:20px}
+.card h3{font-family:"Bricolage Grotesque";font-weight:700;font-size:1.3rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.92rem}
+
+/* menu */
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.menu-note{color:var(--muted);font-size:.85rem;max-width:30ch;text-align:right}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:42px 0 50px;position:sticky;top:70px;z-index:20;padding:10px 0;background:linear-gradient(var(--ink),var(--ink) 70%,transparent)}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:10px 20px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.9rem;transition:.25s;white-space:nowrap}
+.tab:hover{color:var(--cream)}
+.tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 60px}
+.mitem{padding:20px 0;border-bottom:1px solid var(--line)}
+.mitem-top{display:flex;align-items:baseline;gap:12px}
+.mitem-name{font-family:"Bricolage Grotesque";font-weight:600;font-size:1.18rem;letter-spacing:-.01em;display:flex;align-items:baseline;gap:7px}
+.mitem-name::before{content:"!";color:var(--red);font-style:italic;font-weight:800}
+.leader{flex:1;border-bottom:1px dotted rgba(244,236,226,.22);transform:translateY(-4px)}
+.mitem-price{font-family:"Space Mono";font-weight:700;color:var(--gold);white-space:nowrap}
+.mitem-price::after{content:" ₺";font-size:.8em;opacity:.7}
+.mitem-desc{color:var(--muted);font-size:.9rem;margin-top:6px;padding-left:18px}
+.bar-note{grid-column:1/-1;margin-top:24px;padding:22px 26px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:.9rem;background:rgba(231,180,76,.03)}
+.bar-note b{color:var(--cream)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;margin-top:54px}
+.gtile{border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line);display:flex;align-items:flex-end;padding:20px;transition:.4s;cursor:default}
+.gtile:hover{transform:scale(.985);filter:brightness(1.15)}
+.gtile span{font-family:"Bricolage Grotesque";font-weight:700;font-size:1.15rem;z-index:2;position:relative}
+.gtile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.g1{grid-column:span 2;grid-row:span 2;background:radial-gradient(120% 120% at 30% 20%,rgba(236,28,43,.4),transparent 60%),linear-gradient(150deg,#2a1d20,#120c0f)}
+.g2{background:linear-gradient(150deg,#2c2418,#14100a)}
+.g3{background:linear-gradient(150deg,#1e2422,#0e1311)}
+.g4{grid-column:span 2;background:radial-gradient(120% 140% at 80% 10%,rgba(231,180,76,.4),transparent 55%),linear-gradient(150deg,#29211a,#120e0a)}
+.g5{background:linear-gradient(150deg,#2a1820,#130b10)}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:16px}
+.review p{font-size:1rem;color:var(--cream);font-style:italic}
+.review .who{margin-top:18px;font-size:.85rem;color:var(--muted);font-weight:600}
+.rev-foot{text-align:center;margin-top:40px;color:var(--muted);font-size:.95rem}
+.rev-foot b{color:var(--cream);font-family:"Bricolage Grotesque";font-size:1.1rem}
+
+/* reservation */
+.reserve{background:linear-gradient(160deg,#1a1316,#0e0a0c);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.res-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field label{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--cream);
+  padding:12px 14px;font-family:inherit;font-size:.95rem;transition:.25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(236,28,43,.15)}
+.form .btn{width:100%;justify-content:center;margin-top:8px}
+.res-ok{display:none;background:rgba(231,180,76,.08);border:1px solid var(--gold);border-radius:12px;padding:18px;margin-top:16px;color:var(--gold);font-size:.92rem}
+.res-ok.show{display:block;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch}
+.info-row{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.info-row .ico{color:var(--red);flex-shrink:0;margin-top:3px}
+.info-row b{display:block;font-family:"Bricolage Grotesque";font-size:1.05rem;margin-bottom:3px}
+.info-row span{color:var(--muted);font-size:.95rem}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--panel)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) contrast(1.05) brightness(.9)}
+
+/* footer */
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding:60px 0 30px}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;align-items:flex-start}
+.foot-brand{max-width:300px}
+.foot-brand .brand{font-size:2rem;margin-bottom:14px}
+.foot-brand p{color:var(--muted);font-size:.9rem}
+.foot-links{display:flex;gap:60px;flex-wrap:wrap}
+.foot-col h4{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.foot-col a{display:block;color:var(--muted);font-size:.92rem;margin-bottom:10px;transition:.2s}
+.foot-col a:hover{color:var(--cream)}
+.foot-bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem}
+.foot-bot a{color:var(--red)}
+
+/* floating */
+.fab{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;flex-direction:column;gap:12px}
+.fab a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 30px -6px rgba(0,0,0,.6);transition:.3s}
+.fab a:hover{transform:scale(1.08)}
+.fab .wa{background:#25d366}
+.fab .call{background:var(--red)}
+
+/* mobile menu panel */
+.mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(11,10,11,.97);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:"Bricolage Grotesque";font-weight:700;font-size:1.8rem}
+.mobile-menu .close{position:absolute;top:22px;right:26px;background:none;border:none;color:var(--cream);font-size:2rem;cursor:pointer}
+
+@media(max-width:980px){
+  .about-grid,.res-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .cards{grid-template-columns:1fr 1fr}
+  .menu-list{grid-template-columns:1fr;gap:0 0}
+  .rev-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .g1,.g4{grid-column:span 2}
+}
+@media(max-width:720px){
+  .nav-links,.nav .btn{display:none}
+  .burger{display:flex}
+  .pad{padding:80px 0}
+  .frow{grid-template-columns:1fr}
+  .menu-note{text-align:left}
+  .foot-links{gap:36px}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:180px}
+  .g1,.g4{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">rops<i>!</i></a>
+  <div class="nav-links">
+    <a href="#about" data-en="Story" data-tr="Hakkımızda">Hakkımızda</a>
+    <a href="#menu" data-en="Menu" data-tr="Menü">Menü</a>
+    <a href="#gallery" data-en="Gallery" data-tr="Galeri">Galeri</a>
+    <a href="#visit" data-en="Visit" data-tr="Ziyaret">Ziyaret</a>
+  </div>
+  <div class="nav-actions">
+    <div class="lang">
+      <button data-lang="tr" class="active">TR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a href="#reserve" class="btn btn-red" data-en="Reserve" data-tr="Rezervasyon">Rezervasyon</a>
+    <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="closeMenu">&times;</button>
+  <a href="#about" data-en="Story" data-tr="Hakkımızda">Hakkımızda</a>
+  <a href="#menu" data-en="Menu" data-tr="Menü">Menü</a>
+  <a href="#gallery" data-en="Gallery" data-tr="Galeri">Galeri</a>
+  <a href="#visit" data-en="Visit" data-tr="Ziyaret">Ziyaret</a>
+  <a href="#reserve" class="btn btn-red" data-en="Reserve a table" data-tr="Rezervasyon Yap">Rezervasyon Yap</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="frames" id="frames"></div>
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span> Maslak · İstanbul · 5.0 ★ (120)</span>
+    <h1 class="wordmark">rops<i>!</i></h1>
+    <p class="tagline" data-en="cocktail bar &amp; restaurant" data-tr="kokteyl bar &amp; restoran">cocktail bar &amp; restaurant
+      <span class="sub" data-en="charcoal grill · wood-fired pizza · craft cocktails" data-tr="kömür ateşi · odun fırını · craft kokteyl">kömür ateşi · odun fırını · craft kokteyl</span>
+    </p>
+    <div class="hero-meta">
+      <span class="pill"><span class="mono">₺800–2000</span> <span data-en="per person" data-tr="kişi başı">kişi başı</span></span>
+      <span class="pill">🕛 <span data-en="Open from 12:00" data-tr="12:00'den itibaren açık">12:00'den itibaren açık</span></span>
+      <span class="pill">📍 ATA Center, Maslak</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#reserve" class="btn btn-red" data-en="Reserve a table" data-tr="Rezervasyon Yap">Rezervasyon Yap</a>
+      <a href="#menu" class="btn btn-ghost" data-en="Explore the menu" data-tr="Menüyü Keşfet">Menüyü Keşfet</a>
+    </div>
+  </div>
+  <div class="scrolldown"><span data-en="scroll" data-tr="kaydır">kaydır</span><span class="bar"></span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>GREAT COCKTAILS</span><span>WOOD-FIRED PIZZA</span><span>CHARCOAL GRILL</span><span>CRAFT BEER</span><span>GREAT DESSERT</span>
+    <span>GREAT COCKTAILS</span><span>WOOD-FIRED PIZZA</span><span>CHARCOAL GRILL</span><span>CRAFT BEER</span><span>GREAT DESSERT</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-label" data-en="The place" data-tr="Mekan">Mekan</div>
+      <h2 class="sec-title" data-en="In the heart of Maslak" data-tr="Maslak'ın kalbinde">Maslak'ın kalbinde</h2>
+      <p data-en="rops! is a cocktail bar &amp; restaurant where charcoal fire meets a wood-fired oven. Tender cuts over coal, Neapolitan pizzas, house-made tangzhong buns, craft beer on tap and signature cocktails — all under one warm, glowing roof." data-tr="rops!, kömür ateşinin odun fırınıyla buluştuğu bir kokteyl bar &amp; restoran. Köz üzerinde özenli etler, Napoli usulü pizzalar, ev yapımı tangzhong ekmekler, craft biralar ve imza kokteyller — hepsi tek bir sıcak çatının altında.">rops!, kömür ateşinin odun fırınıyla buluştuğu bir kokteyl bar &amp; restoran. Köz üzerinde özenli etler, Napoli usulü pizzalar, ev yapımı tangzhong ekmekler, craft biralar ve imza kokteyller — hepsi tek bir sıcak çatının altında.</p>
+      <div class="stats">
+        <div class="stat"><b>5.0</b><span data-en="Google rating" data-tr="Google puanı">Google puanı</span></div>
+        <div class="stat"><b>120+</b><span data-en="reviews" data-tr="değerlendirme">değerlendirme</span></div>
+        <div class="stat"><b>₺800–2K</b><span data-en="per person" data-tr="kişi başı">kişi başı</span></div>
+        <div class="stat"><b>12:00</b><span data-en="open daily until late" data-tr="her gün geç saate kadar">her gün geç saate kadar</span></div>
+      </div>
+    </div>
+    <div class="about-art reveal">
+      <div class="glow">rops<i>!</i></div>
+      <div class="tag">ATA Center · Maslak · İstanbul</div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label reveal" data-en="Why rops!" data-tr="Neden rops!">Neden rops!</div>
+    <h2 class="sec-title reveal" data-en="Built around fire" data-tr="Ateşin etrafında">Ateşin etrafında</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-1 .5-2 1-3"/><path d="M12 22a6 6 0 0 0 6-6c0-2-1-3-2-4"/></svg>
+        <h3 data-en="Charcoal grill" data-tr="Kömür ateşi">Kömür ateşi</h3>
+        <p data-en="Tenderloin, salmon &amp; mom's meatballs cooked over real coal." data-tr="Bonfile, somon ve anne köftesi gerçek köz üzerinde.">Bonfile, somon ve anne köftesi gerçek köz üzerinde.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="10" cy="15" r="1"/></svg>
+        <h3 data-en="Neapolitan pizza" data-tr="Napoli pizza">Napoli pizza</h3>
+        <p data-en="Wood-fired, San Marzano, fior di latte &amp; truffle." data-tr="Odun fırınında, San Marzano, mozzarella ve trüf.">Odun fırınında, San Marzano, mozzarella ve trüf.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h14l-1 5a6 6 0 0 1-12 0L5 3Z"/><path d="M12 14v5"/><path d="M8 21h8"/></svg>
+        <h3 data-en="Craft cocktails" data-tr="Craft kokteyl">Craft kokteyl</h3>
+        <p data-en="A full cocktail program — that's where the name started." data-tr="Tam bir kokteyl programı — ismimiz buradan geliyor.">Tam bir kokteyl programı — ismimiz buradan geliyor.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 11h9a3 3 0 0 1 0 6h-1"/><path d="M6 7h9"/><path d="M6 7v10a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3"/><path d="M9 3v2M12 3v2"/></svg>
+        <h3 data-en="Craft beer" data-tr="Craft bira">Craft bira</h3>
+        <p data-en="Local taps from Gara Guzu, Torch &amp; 3 Kafadar." data-tr="Gara Guzu, Torch ve 3 Kafadar'dan yerel craft biralar.">Gara Guzu, Torch ve 3 Kafadar'dan yerel craft biralar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="pad" id="menu" style="background:var(--ink-2)">
+  <div class="wrap">
+    <div class="menu-head">
+      <div class="reveal">
+        <div class="sec-label" data-en="The menu" data-tr="Menü">Menü</div>
+        <h2 class="sec-title" data-en="Eat &amp; drink" data-tr="Yemek &amp; içecek">Yemek &amp; içecek</h2>
+      </div>
+      <p class="menu-note reveal" data-en="Prices in ₺, VAT included. 10% service on beverages. Please inform us of any allergies." data-tr="Fiyatlar ₺, KDV dahildir. İçeceklerde %10 servis ücreti. Alerjiniz varsa lütfen belirtiniz.">Fiyatlar ₺, KDV dahildir. İçeceklerde %10 servis ücreti. Alerjiniz varsa lütfen belirtiniz.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="menu-list" id="menuList"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="gallery">
+  <div class="wrap">
+    <div class="sec-label reveal" data-en="The space" data-tr="Mekan">Mekan</div>
+    <h2 class="sec-title reveal" data-en="A warm, glowing room" data-tr="Sıcak, ışıltılı bir salon">Sıcak, ışıltılı bir salon</h2>
+    <div class="gallery">
+      <div class="gtile g1 reveal"><span data-en="The bar" data-tr="Bar">Bar</span></div>
+      <div class="gtile g2 reveal"><span data-en="Charcoal grill" data-tr="Kömür ateşi">Kömür ateşi</span></div>
+      <div class="gtile g3 reveal"><span data-en="Wood-fired oven" data-tr="Odun fırını">Odun fırını</span></div>
+      <div class="gtile g4 reveal"><span data-en="The dining room" data-tr="Salon">Salon</span></div>
+      <div class="gtile g5 reveal"><span data-en="Cocktails" data-tr="Kokteyller">Kokteyller</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="pad" style="background:var(--ink-2)">
+  <div class="wrap">
+    <div class="sec-label reveal" data-en="Guests say" data-tr="Misafirler diyor ki">Misafirler diyor ki</div>
+    <h2 class="sec-title reveal" data-en="5.0 on Google" data-tr="Google'da 5.0">Google'da 5.0</h2>
+    <div class="rev-grid">
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="“The cocktails are unreal and the charcoal fillet melts in your mouth. Best new spot in Maslak.”" data-tr="“Kokteyller inanılmaz, kömürde bonfile ağızda dağılıyor. Maslak'ın en iyi yeni mekanı.”">“Kokteyller inanılmaz, kömürde bonfile ağızda dağılıyor. Maslak'ın en iyi yeni mekanı.”</p><div class="who">Deniz K.</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="“Wood-fired pizzas done right, great coffee, and the dessert — makbule's dream — is a must.”" data-tr="“Odun fırını pizzaları harika, kahve süper, makbule'nin rüyası tatlısı kaçırılmaz.”">“Odun fırını pizzaları harika, kahve süper, makbule'nin rüyası tatlısı kaçırılmaz.”</p><div class="who">Ece A.</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="“Cosy, stylish and perfect for groups. Friendly team, fair prices for the quality.”" data-tr="“Şık, samimi ve kalabalık için ideal. Güler yüzlü ekip, kaliteye göre uygun fiyat.”">“Şık, samimi ve kalabalık için ideal. Güler yüzlü ekip, kaliteye göre uygun fiyat.”</p><div class="who">Mert Y.</div></div>
+    </div>
+    <p class="rev-foot reveal"><b>5.0</b> · <span data-en="120 reviews on Google" data-tr="Google'da 120 değerlendirme">Google'da 120 değerlendirme</span></p>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reserve pad" id="reserve">
+  <div class="wrap res-grid">
+    <div class="reveal">
+      <div class="sec-label" data-en="Book a table" data-tr="Masa ayırt">Masa ayırt</div>
+      <h2 class="sec-title" data-en="Reserve at rops!" data-tr="rops!'ta yerini ayırt">rops!'ta yerini ayırt</h2>
+      <p style="color:var(--muted);margin-top:22px;max-width:38ch" data-en="Send your request and we'll confirm on WhatsApp within minutes. For groups of 8+, call us directly." data-tr="Talebini gönder, dakikalar içinde WhatsApp'tan onaylayalım. 8+ kişilik gruplar için bizi arayın.">Talebini gönder, dakikalar içinde WhatsApp'tan onaylayalım. 8+ kişilik gruplar için bizi arayın.</p>
+      <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+        <a href="tel:+905330660806" class="btn btn-ghost">📞 0533 066 08 06</a>
+        <a href="https://wa.me/905330660806" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+      </div>
+    </div>
+    <form class="form reveal" id="resForm">
+      <div class="frow">
+        <div class="field"><label data-en="Full name" data-tr="Ad Soyad">Ad Soyad</label><input type="text" required></div>
+        <div class="field"><label data-en="Phone" data-tr="Telefon">Telefon</label><input type="tel" required placeholder="05xx xxx xx xx"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label data-en="Date" data-tr="Tarih">Tarih</label><input type="date" required></div>
+        <div class="field"><label data-en="Time" data-tr="Saat">Saat</label><input type="time" required></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label data-en="Guests" data-tr="Kişi sayısı">Kişi sayısı</label>
+          <select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option data-en="8+" data-tr="8+">8+</option></select>
+        </div>
+        <div class="field"><label data-en="Seating" data-tr="Oturma">Oturma</label>
+          <select><option data-en="Indoor" data-tr="İç mekan">İç mekan</option><option data-en="Bar" data-tr="Bar">Bar</option><option data-en="No preference" data-tr="Farketmez">Farketmez</option></select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:14px"><label data-en="Note (optional)" data-tr="Not (opsiyonel)">Not (opsiyonel)</label><textarea rows="2" data-en-ph="Birthday, allergies, requests…" data-tr-ph="Doğum günü, alerji, istekler…"></textarea></div>
+      <button type="submit" class="btn btn-red" data-en="Request reservation" data-tr="Rezervasyon iste">Rezervasyon iste</button>
+      <div class="res-ok" id="resOk"></div>
+    </form>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="pad" id="visit">
+  <div class="wrap">
+    <div class="sec-label reveal" data-en="Find us" data-tr="Bize ulaşın">Bize ulaşın</div>
+    <h2 class="sec-title reveal" style="margin-bottom:46px" data-en="Visit rops!" data-tr="rops!'a gel">rops!'a gel</h2>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="info-row">
+          <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><b data-en="Address" data-tr="Adres">Adres</b><span>ATA Center, Maslak, Dereboyu 2 Cd. No:15 Kat:G1, 34398 Şişli / İstanbul</span></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b data-en="Hours" data-tr="Çalışma saatleri">Çalışma saatleri</b><span data-en="Daily 12:00 – late" data-tr="Her gün 12:00 – geç saatlere kadar">Her gün 12:00 – geç saatlere kadar</span></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0 9 6 15 15 15l-2-4-4-1-2 2a11 11 0 0 1-5-5l2-2-1-4-3-1Z"/></svg>
+          <div><b data-en="Reservations" data-tr="Rezervasyon">Rezervasyon</b><span>0533 066 08 06</span></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>
+          <div><b>Instagram</b><span><a href="https://www.instagram.com/" target="_blank" rel="noopener" style="color:var(--gold)">@rops</a> — <span data-en="dine-in · takeaway · groups" data-tr="masada servis · paket · gruplar">masada servis · paket · gruplar</span></span></div>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=rops%20cocktail%20bar%20restaurant%20maslak%20istanbul&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">rops<i>!</i></div>
+        <p data-en="cocktail bar &amp; restaurant — charcoal grill, wood-fired pizza &amp; craft cocktails in the heart of Maslak." data-tr="kokteyl bar &amp; restoran — Maslak'ın kalbinde kömür ateşi, odun fırını ve craft kokteyller.">kokteyl bar &amp; restoran — Maslak'ın kalbinde kömür ateşi, odun fırını ve craft kokteyller.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4 data-en="Explore" data-tr="Keşfet">Keşfet</h4>
+          <a href="#about" data-en="Story" data-tr="Hakkımızda">Hakkımızda</a>
+          <a href="#menu" data-en="Menu" data-tr="Menü">Menü</a>
+          <a href="#gallery" data-en="Gallery" data-tr="Galeri">Galeri</a>
+          <a href="#reserve" data-en="Reserve" data-tr="Rezervasyon">Rezervasyon</a>
+        </div>
+        <div class="foot-col">
+          <h4 data-en="Contact" data-tr="İletişim">İletişim</h4>
+          <a href="tel:+905330660806">0533 066 08 06</a>
+          <a href="https://wa.me/905330660806" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.google.com/maps?q=rops+maslak+istanbul" target="_blank" rel="noopener" data-en="Directions" data-tr="Yol tarifi">Yol tarifi</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 rops! cocktail bar &amp; restaurant · Maslak, İstanbul</span>
+      <span data-en="Website concept &amp; design — your studio" data-tr="Web sitesi konsept &amp; tasarım — senin stüdyon">Web sitesi konsept &amp; tasarım — senin stüdyon</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING -->
+<div class="fab">
+  <a class="wa" href="https://wa.me/905330660806" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+  </a>
+  <a class="call" href="tel:+905330660806" aria-label="Call">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 9 6 15 15 15l-2-4-4-1-2 2a11 11 0 0 1-5-5l2-2-1-4-3-1Z"/></svg>
+  </a>
+</div>
+
+<script>
+/* ---------- MENU DATA ---------- */
+const MENU=[
+ {id:'start', en:'Starters', tr:'Başlangıçlar', items:[
+   {n:'burrata cheesecake', p:650, en:'wild thyme savory base, mascarpone &amp; tulum, stracciatella center, spicy tomato jam, caramelized cherry tomatoes', tr:'zahterli tuzlu taban, mascarpone &amp; tulum, ortasında stracciatella, acılı domates reçeli, karamelize cherry domates'},
+   {n:'cauliflower delight', tn:'karnabahar lokum', p:400, en:'butter-glazed cauliflower on potato cream, chimichurri, smoked paprika', tr:'patates kreması üzerinde sade yağ ile glaze karnabahar, chimichurri, isli paprika'},
+   {n:'shrimp pops', p:650, en:'crispy tempura shrimp in a mildly spicy signature sauce, chives, yedikule lettuce', tr:'hafif acılı özel sosla çıtır tempura karides, frenk soğanı, yedikule yaprakları'},
+   {n:'liquid kumpir', p:500, en:'baked potato, runny truffle center, caramelized leek cream, leek crisps, parmigiano', tr:'akışkan trüflü kumpir, karamelize pırasa kreması, pırasa cipsi, parmigiano reggiano'},
+   {n:"chick'n crunch", p:550, en:'crispy-coated chicken bites, three house sauces', tr:'çıtır kaplamalı tavuk parçaları, ev yapımı üç özel sos'},
+   {n:'french fries', tn:'patates kızartması', p:250, en:'crispy fries, house ketchup', tr:'çıtır çıtır patates, ev yapımı isli mayonez'},
+ ]},
+ {id:'salad', en:'Salads', tr:'Salatalar', items:[
+   {n:'the julius', p:650, en:'charcoal-grilled chicken, romaine, parmigiano, croutons, homemade caesar', tr:'kömür ateşinde tavuk, yedikule marul, parmigiano, kruton, ev yapımı sezar'},
+   {n:'salmon greens', p:900, en:'charcoal-grilled salmon, avocado, mixed greens, cucumber, radish, edamame', tr:'kömür ateşinde somon, avokado, karışık yeşillik, salatalık, turp, edamame'},
+   {n:'avocado &amp; artichoke', tn:'avokado &amp; enginar', p:850, en:'avocado purée with lime &amp; dijon, grilled artichoke hearts, arugula, parmigiano', tr:'lime &amp; dijon ile avokado püresi, ızgara enginar kalbi, rakula, parmigiano'},
+   {n:'the garden', p:550, en:'arugula, purslane, baby kale, green apple, erzincan tulum cheese, quinoa', tr:'rakula, semizotu, yedikule marul, yeşil elma, ezine peyniri, kinoa'},
+ ]},
+ {id:'pasta', en:'Pasta', tr:'Makarnalar', items:[
+   {n:'linguine bolognese', p:700, en:'wine-simmered house bolognese, fresh basil, parmigiano', tr:'şarapla pişen ev yapımı bolognese, taze fesleğen, parmigiano'},
+   {n:'cacio e pepe', p:750, en:'pecorino romano, pasta water, freshly cracked pepper — a roman classic', tr:'pecorino romano, makarna suyu, taze çekilmiş karabiber — roma klasiği'},
+   {n:'rigatoni al tartufo', p:950, en:'al dente rigatoni, sliced truffle mushrooms, truffle purée, parmigiano', tr:'al dente rigatoni, dilim trüf mantarı, trüf püresi, parmigiano'},
+   {n:'pasta della nonna', p:650, en:'garlic in olive oil, tomato sauce, thyme, black pepper, parmigiano', tr:'zeytinyağında sarımsak, domates sosu, kekik, karabiber, parmigiano'},
+   {n:'lasagna non classica', p:750, en:'40-layer lasagna, wine-braised bolognese &amp; parmigiano, crisped in clarified butter', tr:'40 katlı lazanya, şarapla pişen bolognese &amp; parmigiano, sade yağda çıtırlaştırılır'},
+ ]},
+ {id:'grill', en:'Charcoal &amp; Mains', tr:'Kömür Ateşi &amp; Ana Lezzetler', items:[
+   {n:"mom's meatballs over charcoal", tn:'kömür ateşinde anne köftesi', p:650, en:'charcoal meatballs, hasselback baby potatoes over coal, bean hummus, micro piyaz', tr:'kömürde ev köftesi, hasselback bebek patates, fasulye humusu, mikro piyaz'},
+   {n:'salmon passion', p:850, en:'black rice &amp; passion fruit sauce, charcoal-grilled salmon, micro greens', tr:'siyah pirinç &amp; çarkıfelek sos, kömür ateşinde somon, mikro yeşillik'},
+   {n:'fillet on coal', p:1100, en:'charcoal beef tenderloin, potato cream, glaze sauce, asparagus, jerusalem artichoke crisps', tr:'kömürde bonfile, patates kreması, glaze sos, kuşkonmaz, yer elması cipsi'},
+   {n:'rops! mantı', p:650, en:'kayseri-style dumplings in clarified butter, cherry-wood smoked yogurt, mint chips, antep sumac', tr:'kayseri mantısı, sade yağ, kiraz talaşı tütsülü yoğurt, nane cipsi, antep sumak'},
+ ]},
+ {id:'pizza', en:'Neapolitan Pizza', tr:'Napoli Pizzalar', items:[
+   {n:'caprese', p:700, en:'san marzano, cherry tomatoes, mozzarella, parmigiano, green oil', tr:'san marzano, cherry domates, mozzarella, parmigiano, yeşil yağ'},
+   {n:'cinque formaggi', p:850, en:'mozzarella, gouda, parmigiano, scamorza, gorgonzola', tr:'mozzarella, gouda, parmigiano, scamorza, gorgonzola'},
+   {n:'artichoke &amp; asparagus', tn:'enginar &amp; kuşkonmaz', p:850, en:'asparagus, baby artichoke, dill, mozzarella, parmigiano, truffle oil', tr:'kuşkonmaz, jilet enginar, dereotu, mozzarella, parmigiano, trüf yağı'},
+   {n:'bolognese', p:750, en:'mozzarella, parmigiano, bolognese, pickled jalapeño, basil', tr:'mozzarella, parmigiano, bolognese, jalapeno turşu, fesleğen'},
+   {n:"smokin' chicken", p:700, en:'smoked chicken, mozzarella, parmigiano, confit shallots', tr:'tütsülü tavuk, mozzarella, parmigiano, confit arpacık soğan'},
+   {n:'fumato', p:950, en:'smoked meat, scamorza, mozzarella, parmigiano, san marzano, chives', tr:'füme et, scamorza, mozzarella, parmigiano, san marzano, frenk soğanı'},
+   {n:'tartufo', p:950, en:'truffle mushrooms, truffle purée, mozzarella, parmigiano', tr:'trüf mantarı, trüf püresi, mozzarella, parmigiano'},
+   {n:'tre funghi', p:750, en:'button, chestnut &amp; oyster mushrooms, mozzarella, parmigiano, thyme', tr:'kültür, kestane &amp; istiridye mantarı, mozzarella, parmigiano, kekik'},
+   {n:'tiftik tiftik', p:900, en:'shredded beef rib, roasted red pepper, pickled red onion, mozzarella, parmigiano', tr:'tiftik kaburga, közlenmiş kapya, kırmızı soğan turşusu, mozzarella, parmigiano'},
+   {n:'mini pizza tasting', tn:'mini pizza tadımı', p:1400, en:'a tasting set of 4 pizzas, 80g dough each', tr:'seçeceğiniz 4 pizzanın 80gr hamurla mini tadım seti'},
+   {n:'neapolitan kuşkaş', tn:'napoli usulü kuşkaş', p:850, en:'slow-cooked diced beef, kaşar, san marzano, parmigiano on neapolitan dough', tr:'ağır ateşte kuşbaşı et, kaşar, san marzano, parmigiano, napoli hamuru'},
+ ]},
+ {id:'burger', en:'Burgers', tr:'Burgerler', items:[
+   {n:'rops! burger', p:600, en:'charcoal 120g beef patty, caramelized onions, cheddar, relish, truffled sauce, tangzhong bun', tr:'kömürde 120gr köfte, karamelize soğan, cheddar, relish, trüflü sos, tangzhong ekmek'},
+   {n:'the crispy one', p:550, en:'crispy chicken, purple slaw, cheddar, spicy aioli, shredded lettuce, tangzhong bun', tr:'çıtır tavuk, mor slaw, cheddar, acı aioli, marul, tangzhong ekmek'},
+   {n:'ribber burger', p:700, en:'shredded beef rib, scamorza, crispy onions, braided tangzhong bun', tr:'tiftik kaburga, scamorza, soğan kıtırı, örgü tangzhong ekmek'},
+ ]},
+ {id:'sweet', en:'Desserts &amp; Cheese', tr:'Tatlılar &amp; Peynir', items:[
+   {n:'sweet heat', tn:'acısıyla tatlısıyla', p:500, en:'chocolate fondant, spicy sour cherry sauce, puffed denizli kale pepper, sea salt', tr:'çikolata fondant, acılı vişne sos, denizli kale biberi, maldon tuz'},
+   {n:"makbule's dream", tn:"makbule'nin rüyası", p:550, en:'signature pastry cream, roasted kadayıf, house pistachio cream, crushed pistachios', tr:'özel pastacı kreması, kavrulmuş kadayıf, antep fıstığı kreması, fıstık'},
+   {n:'cheese plate', tn:'peynir tabağı', p:850, en:'scamorza, parmigiano, gouda, gorgonzola, house grissini &amp; jams', tr:'scamorza, parmigiano, gouda, gorgonzola, ev grisini &amp; reçeller'},
+ ]},
+ {id:'bar', en:'Bar · Craft Beer', tr:'Bar · Craft Bira', items:[
+   {n:'amber ale', p:350, en:'4% · caramel, citrus, gentle spice — Gara Guzu', tr:'%4 · karamel, narenciye, hafif baharat — Gara Guzu'},
+   {n:'gara porter', p:350, en:'6.4% · bitter chocolate, coffee, silky — Gara Guzu', tr:'%6.4 · bitter çikolata, kahve, ipeksi — Gara Guzu'},
+   {n:'honey pepper', p:350, en:'6.5% · anatolian honey, sichuan pepper heat — Torch', tr:'%6.5 · anadolu balı, sichuan biberi ısısı — Torch'},
+   {n:'tokyo zen', p:350, en:'4% · green-tea infused japanese-style lager — Torch', tr:'%4 · yeşil çay infüze japon tarzı lager — Torch'},
+   {n:'mosaic ipa', p:350, en:'6% · floral, tropical, creamy head — 3 Kafadar', tr:'%6 · çiçeksi, tropik, kremamsı köpük — 3 Kafadar'},
+   {n:'tütsü', p:350, en:'5% · smoky, smoked-meat notes — 3 Kafadar', tr:'%5 · isli, füme et notaları — 3 Kafadar'},
+ ]},
+];
+const BAR_NOTE={
+  en:'<b>Also pouring:</b> 440ml draft on request · 100+ Turkish &amp; imported wines (red, white, rosé, sparkling) · signature cocktails — ask your server. 10% service on beverages.',
+  tr:'<b>Ayrıca:</b> 440ml fıçı seçenekleri · 100+ yerli &amp; ithal şarap (kırmızı, beyaz, rosé, köpüklü) · imza kokteyller — servisimize sorun. İçeceklerde %10 servis ücreti.'
+};
+
+let lang='tr', activeCat=MENU[0].id;
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+
+function buildTabs(){
+  $('#tabs').innerHTML=MENU.map(c=>`<button class="tab ${c.id===activeCat?'active':''}" data-cat="${c.id}">${c[lang]}</button>`).join('');
+  $$('#tabs .tab').forEach(t=>t.onclick=()=>{activeCat=t.dataset.cat;buildTabs();renderMenu();});
+}
+function renderMenu(){
+  const cat=MENU.find(c=>c.id===activeCat);
+  let html=cat.items.map(it=>{
+    const name=(lang==='tr'&&it.tn)?it.tn:it.n;
+    return `<div class="mitem"><div class="mitem-top"><span class="mitem-name">${name}</span><span class="leader"></span><span class="mitem-price">${it.p}</span></div><div class="mitem-desc">${it[lang]}</div></div>`;
+  }).join('');
+  if(cat.id==='bar') html+=`<div class="bar-note">${BAR_NOTE[lang]}</div>`;
+  $('#menuList').innerHTML=html;
+}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  $$('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  $$('[data-en]').forEach(el=>{ if(el.dataset[l]!==undefined) el.innerHTML=el.dataset[l]; });
+  $$('[data-en-ph]').forEach(el=>{ el.placeholder=l==='tr'?el.dataset.trPh:el.dataset.enPh; });
+  buildTabs();renderMenu();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* hero frames */
+const f=$('#frames'); for(let i=0;i<60;i++){const d=document.createElement('div');d.className='frame';d.style.opacity=(.4+Math.random()*.6).toFixed(2);f.appendChild(d);}
+
+/* nav scroll */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+/* mobile menu */
+$('#burger').onclick=()=>$('#mobileMenu').classList.add('open');
+$('#closeMenu').onclick=()=>$('#mobileMenu').classList.remove('open');
+$$('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.remove('open'));
+
+/* reveal on scroll */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* reservation submit */
+$('#resForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=$('#resOk');
+  ok.innerHTML=lang==='tr'
+    ? '✓ Talebin alındı! Rezervasyonunu WhatsApp üzerinden kısa süre içinde onaylayacağız. Teşekkürler! 🍷'
+    : '✓ Request received! We\'ll confirm your reservation on WhatsApp shortly. See you soon! 🍷';
+  ok.classList.add('show');
+  e.target.querySelector('button').textContent=lang==='tr'?'Gönderildi ✓':'Sent ✓';
+});
+
+/* init */
+setLang('tr');
+</script>
+</body>
+</html>
